@@ -1,0 +1,70 @@
+erDiagram
+    ALUNO ||--o| FICHA_SAUDE : possui
+    ALUNO ||--o{ MATRICULA : realiza
+    PLANO ||--o{ MATRICULA : contratado_em
+    INSTRUTOR ||--o{ AULA : ministra
+    MODALIDADE ||--o{ AULA : classifica
+    ALUNO ||--o{ ALUNO_AULA : inscreve_se
+    AULA ||--o{ ALUNO_AULA : recebe
+
+    ALUNO {
+        int id_aluno PK
+        varchar nome
+        char cpf UK
+        varchar telefone
+        varchar email UK
+        date data_nascimento
+        date data_cadastro
+        enum status_aluno
+    }
+    FICHA_SAUDE {
+        int id_ficha PK
+        int id_aluno FK_UK
+        decimal altura_m
+        decimal peso_kg
+        varchar observacoes
+        date data_atualizacao
+    }
+    PLANO {
+        int id_plano PK
+        varchar nome UK
+        smallint duracao_meses
+        decimal valor_mensal
+        varchar descricao
+    }
+    MATRICULA {
+        int id_matricula PK
+        int id_aluno FK
+        int id_plano FK
+        date data_inicio
+        date data_fim
+        enum status_matricula
+        enum forma_pagamento
+    }
+    INSTRUTOR {
+        int id_instrutor PK
+        varchar nome
+        varchar cref UK
+        varchar telefone
+        varchar email UK
+        varchar especialidade
+    }
+    MODALIDADE {
+        int id_modalidade PK
+        varchar nome UK
+        varchar descricao
+    }
+    AULA {
+        int id_aula PK
+        int id_modalidade FK
+        int id_instrutor FK
+        enum dia_semana
+        time horario
+        smallint capacidade
+    }
+    ALUNO_AULA {
+        int id_aluno PK_FK
+        int id_aula PK_FK
+        date data_inscricao
+        boolean presenca
+    }

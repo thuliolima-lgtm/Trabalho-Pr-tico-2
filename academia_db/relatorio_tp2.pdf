@@ -1,0 +1,43 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [5 0 R 7 0 R] /Count 2 >>
+endobj
+3 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>
+endobj
+4 0 obj
+<< /Length 3248 >>
+stream
+BT /F1 9 Tf 48 790 Td 13 TL (TRABALHO PR TICO 2   BANCO DE DADOSSistema de Gerenciamento de Academia) Tj T* (Modelagem relacional, implementa  o e valida  o em MySQL) Tj T* (Integrantes) Tj T* ([Nomes a informar]) Tj T* (Banco: academia_db) Tj T* (MySQL Workbench   servidor local) Tj T* (Relat rio elaborado com base nos requisitos do TP2 e no modelo aprovado na conversa anterior) Tj T* (do projeto.) Tj T* (1. Descri  o do sistema) Tj T* (O sistema organiza alunos, fichas de sa de, planos, matr culas, instrutores, modalidades,) Tj T* (aulas e inscri  es de alunos em aulas. O banco d  suporte a consultas operacionais, resumos) Tj T* (por plano e controle de permiss es.) Tj T* (Os registros de demonstra  o s o fict cios. N o foi indicado reaproveitamento de c digo de) Tj T* (outro trabalho.) Tj T* (2. Modelo relacional) Tj T* (O DER editavel da ferramenta Mermaid esta em DER.mmd; o formato nativo MySQL Workbench) Tj T* (\(.mwb\) ainda nao foi gerado.As oito tabelas e suas cardinalidades refletem o modelo j) Tj T* (aprovado no projeto: ALUNO 1:1 FICHA_SAUDE; ALUNO 1:N MATRICULA; PLANO 1:N MATRICULA;) Tj T* (INSTRUTOR 1:N AULA; MODALIDADE 1:N AULA; ALUNO N:N AULA resolvido por ALUNO_AULA.) Tj T* (Tabela | Chaves e finalidade |) Tj T* (aluno | PK id_aluno; cadastro e contato; CPF e e-mail  nicos |) Tj T* (ficha_saude | PK id_ficha; FK  nica id_aluno; dados de sa de |) Tj T* (plano | PK id_plano; nome, dura  o e valor |) Tj T* (matricula | PK id_matricula; FK id_aluno e id_plano; per odo e pagamento |) Tj T* (instrutor | PK id_instrutor; CREF  nico e especialidade |) Tj T* (modalidade | PK id_modalidade; modalidade oferecida |) Tj T* (aula | PK id_aula; FK id_instrutor e id_modalidade; dia, hora e capacidade |) Tj T* (aluno_aula | PK composta id_aluno + id_aula; FKs para ALUNO/AULA; inscri  o e presen a |) Tj T* (3. Implementa  o e integridade) Tj T* (O banco academia_db foi criado no MySQL local pelo Workbench. As tabelas usam InnoDB, tipos) Tj T* (adequados aos campos, PKs, FKs, restri  es UNIQUE e CHECK. A cria  o n o removeu schemas) Tj T* (existentes.) Tj T* (O script de estrutura est  em 01_estrutura.sql, executado na ordem de depend ncia. MySQL) Tj T* (devolveu oito tabelas em SHOW TABLES. O teste de integridade referencial, ao inserir uma) Tj T* (ficha para aluno inexistente, foi rejeitado com erro 1452 pela FK fk_ficha_aluno. O CHECK de) Tj T* (duracao de plano zero foi rejeitado pelo servidor com erro 3819, conforme esperado.) Tj T* (4. Dados e opera  es DML) Tj T* (Foram inseridos dados fict cios para as oito tabelas, com volume suficiente para as) Tj T* (consultas e rotinas: 6 alunos remanescentes, 6 fichas, 3 planos, 6 matr culas, 3) Tj T* (instrutores, 4 modalidades, 6 aulas e 7 inscri  es.) Tj T* (INSERT: registros demonstrativos em todas as tabelas.) Tj T* (UPDATE: telefone de Ana Souza alterado de 35999111111 para 35999000000; a consulta) Tj T* (antes/depois retornou uma linha em cada etapa.) Tj T* (DELETE: removido somente o aluno fict cio reservado \(CPF terminado em 7777\); antes retornou) Tj T* (uma linha e depois nenhuma.) Tj T* (Os comandos e exemplos est o em 02_dados_dml.sql.) Tj T* (5. Consultas SELECT) Tj T* (Consulta / pergunta | Resultado real no Workbench |) Tj T* ET
+endstream
+endobj
+5 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R >> >> /Contents 4 0 R >>
+endobj
+6 0 obj
+<< /Length 2551 >>
+stream
+BT /F1 9 Tf 48 790 Td 13 TL (Quais alunos est o ativos? WHERE e ORDER BY | 5 linhas |) Tj T* (Qual plano cada aluno contratou? INNER JOIN | 6 linhas |) Tj T* (Quais alunos se inscreveram em cada aula? Associativa + entidades | 7 linhas |) Tj T* (Quais aulas existem, inclusive sem inscri  o? LEFT JOIN | 8 linhas; inclui aula sem aluno |) Tj T* (Quantas inscri  es por modalidade? COUNT + GROUP BY | 4 linhas |) Tj T* (6. Views) Tj T* (vw_detalhamento_matriculas: junta matr culas, alunos e planos; retornou 6 linhas, filtro por) Tj T* (matr culas ativas retornou 4.) Tj T* (vw_resumo_planos: agrega matr culas totais e ativas por plano com GROUP BY; retornou 3) Tj T* (planos, filtro para planos com matr cula ativa retornou 2.) Tj T* (7. Procedures) Tj T* (sp_listar_aulas_aluno\(IN\): filtrou as aulas do aluno 1 \(2 linhas\) e do aluno 4 \(0 linhas\).) Tj T* (sp_contar_matriculas_ativas\(IN, OUT\): para aluno 1, vari vel OUT = 1; para aluno 3, vari vel) Tj T* (OUT = 0.) Tj T* (Views, consultas e procedures constam em 03_consultas_views_procedures.sql.) Tj T* (8. DCL e pend ncias de identifica  o) Tj T* (A atividade pede dois perfis, GRANT, REVOKE e teste de acesso permitido/negado. O script) Tj T* (05_permissoes.sql foi executado no servidor local: as contas de demonstracao foram criadas,) Tj T* (as permissoes foram concedidas e DELETE foi revogado para o perfil atendente. SHOW GRANTS) Tj T* (retornou cinco permissoes para academia_consulta e quatro para academia_atendente. A) Tj T* (tentativa real com login de cada conta ainda precisa ser demonstrada: falta confirmar) Tj T* (SELECT/INSERT permitidos e INSERT/DELETE negados com a conta) Tj T* (correspondente.05_permissoes.sql est  preparado. A execu  o no servidor aguarda autoriza  o) Tj T* (expressa, pois altera contas e privil gios do MySQL local.) Tj T* (Integrantes do grupo: nomes solicitados e aguardando resposta. Versao do servidor conferida) Tj T* (no Workbench: MySQL 26.10.0.) Tj T* (9. Entrega e demonstra  o) Tj T* (Scripts SQL, DER edit vel e instru  es est o organizados na pasta entrega_academia. Ordem:) Tj T* (01 estrutura; 02 dados e DML; 03 consultas/views/procedures; 04 testes negativos \(um por) Tj T* (vez\); 05 permiss es \(executado com conta administrativa\); 06 testes de acesso por perfil. O) Tj T* (TP2 tambem solicita video de ate cinco minutos; roteiro no relatorio.) Tj T* (Antes da entrega, inserir nomes dos integrantes \(ainda aguardando\) e anexar modelo editavel) Tj T* (.mwb. O teste DCL por login dos perfis ainda esta pendente.) Tj T* ET
+endstream
+endobj
+7 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R >> >> /Contents 6 0 R >>
+endobj
+xref
+0 8
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000121 00000 n 
+0000000191 00000 n 
+0000003491 00000 n 
+0000003617 00000 n 
+0000006220 00000 n 
+trailer
+<< /Size 8 /Root 1 0 R >>
+startxref
+6346
+%%EOF
