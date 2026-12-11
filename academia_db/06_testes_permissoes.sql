@@ -1,4 +1,4 @@
-﻿-- 06_testes_permissoes.sql
+-- 06_testes_permissoes.sql
 -- Execute os blocos em conexoes separadas do Workbench usando cada conta.
 -- Perfil academia_consulta: esperado - SELECT permitido; INSERT negado (1142).
 SELECT id_aluno, nome FROM academia_db.aluno ORDER BY id_aluno LIMIT 3;
@@ -16,6 +16,8 @@ INSERT INTO academia_db.aluno
 VALUES
   ('Teste transacao atendente', '99999999992', 'teste.atendente@example.test',
    '2000-01-01', CURRENT_DATE, 'Ativo');
+SELECT CURRENT_USER() AS perfil, ROW_COUNT() AS linhas_inseridas;
 ROLLBACK;
 -- id inexistente torna a tentativa inofensiva; o servidor deve barrar pelo privilegio.
 DELETE FROM academia_db.aluno WHERE id_aluno = 4294967295;
+
