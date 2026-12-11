@@ -24,7 +24,8 @@ O DER editavel esta em `DER.mmd`. O relatorio esta em `relatorio_tp2.html` e `re
 
 - As oito tabelas, dados de exemplo, cinco consultas, duas views e duas procedures foram executados.
 - Testes de integridade rejeitaram FK invalida (erro 1452) e CHECK violado (erro 3819), conforme esperado.
-- DCL foi executado e `SHOW GRANTS` conferiu os privilegios dos dois perfis. A verificacao de operacoes conectando como cada perfil ainda precisa ser feita com `06_testes_permissoes.sql`.
+- DCL foi executado e `SHOW GRANTS` conferiu os privilégios dos dois perfis. No Workbench, `academia_consulta` leu os alunos e teve INSERT negado (1142); `academia_atendente` inseriu uma linha em transação, desfeita com ROLLBACK, e teve DELETE negado (1142).
 - Versao observada na sessao: `26.10.0`.
 
-O TP2 pede tambem um video de ate cinco minutos, a ser gravado pelo grupo. Os nomes dos integrantes ainda devem ser adicionados ao relatorio.
+Integrante único: Thulio Lima. O TP2 também pede vídeo de até cinco minutos, que será gravado pelo aluno. A demonstração de acesso permitido e negado foi executada com cada perfil no Workbench.
+
